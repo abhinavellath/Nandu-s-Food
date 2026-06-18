@@ -1,0 +1,15 @@
+{
+  "status": "ok",
+  "run_date": "2026-06-18",
+  "message_count": 25,
+  "local_paths": {
+    "markdown": "/tmp/output/run_report_2026-06-18.md",
+    "html": "/tmp/output/executive_summary_2026-06-18.html",
+    "json": "/tmp/output/run_report_2026-06-18.json"
+  },
+  "s3_paths": [
+    "s3://nandus-food-demo-766316141339/reports/2026-06-18/run_report_2026-06-18.md",
+    "s3://nandus-food-demo-766316141339/reports/2026-06-18/executive_summary_2026-06-18.html",
+    "s3://nandus-food-demo-766316141339/reports/2026-06-18/run_report_2026-06-18.json"
+  ]
+}

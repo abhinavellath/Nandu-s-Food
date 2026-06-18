@@ -1,0 +1,12 @@
+{
+  "TableName": "nandus-food-sales",
+  "AttributeDefinitions": [
+    { "AttributeName": "store_id", "AttributeType": "S" },
+    { "AttributeName": "sale_key", "AttributeType": "S" }
+  ],
+  "KeySchema": [
+    { "AttributeName": "store_id", "KeyType": "HASH" },
+    { "AttributeName": "sale_key", "KeyType": "RANGE" }
+  ],
+  "BillingMode": "PAY_PER_REQUEST"
+}

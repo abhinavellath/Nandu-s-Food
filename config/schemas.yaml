@@ -1,0 +1,77 @@
+# Schema registry — update when the client shares DynamoDB / S3 layouts.
+# The agent reads this file to understand tables, columns, and relationships.
+# Until real schemas arrive, sample_* blocks support local development.
+
+version: 1
+
+sources:
+  dynamodb:
+    sales:
+      table_env: DYNAMODB_SALES_TABLE
+      description: Raw daily sales transactions per store and category.
+      key_schema:
+        partition_key: store_id
+        sort_key: sale_key
+      attributes:
+        - name: store_id
+          type: S
+          description: Unique store identifier
+        - name: sale_key
+          type: S
+          description: "Sort key: {transaction_date}#{category}"
+        - name: transaction_date
+          type: S
+          description: ISO date (YYYY-MM-DD)
+        - name: category
+          type: S
+          description: Product category (chicken, fish, mutton, rtc, eggs)
+        - name: amount_inr
+          type: N
+          description: Sale amount in INR
+        - name: quantity_kg
+          type: N
+          description: Quantity sold in kg
+
+  s3:
+    budgets:
+      bucket_env: S3_BUDGET_BUCKET
+      prefix_env: S3_BUDGET_PREFIX
+      description: Daily/weekly sales targets per store.
+      format: csv
+      columns:
+        - name: store_id
+          type: string
+        - name: budget_date
+          type: date
+        - name: target_amount_inr
+          type: float
+        - name: category
+          type: string
+
+  # Optional — add when client provides stock / indent tables
+  dynamodb_optional:
+    stock:
+      table_env: DYNAMODB_STOCK_TABLE
+      description: Opening stock, receipts, and stock-out events.
+      attributes: []
+
+relationships:
+  - from: dynamodb.sales.store_id
+    to: s3.budgets.store_id
+    join: store_id
+  - from: dynamodb.sales.transaction_date
+    to: s3.budgets.budget_date
+    join: date
+
+analytics_rules:
+  comparisons:
+    - same_day_last_week
+    - same_day_last_2_weeks
+    - same_day_last_4_weeks
+  focus: underperforming_stores_only
+  categories:
+    - chicken
+    - fish
+    - mutton
+    - rtc
+    - eggs
